@@ -251,7 +251,7 @@ $("#close-graph").onclick = () => $("#graph-dlg").close();
 // ---------- restore a run after reload ----------
 (async function restore() {
   loadPrefs();
-  const m = /run=([\w]+)/.exec(location.hash);
+  const m = /run=([\w-]+)/.exec(location.hash);
   if (!m) return;
   const r = await fetch(`/api/runs/${m[1]}`);
   if (!r.ok) return;
