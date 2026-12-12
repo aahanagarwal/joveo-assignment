@@ -11,9 +11,9 @@ def _list(name: str, default: str) -> list[str]:
     return [m.strip() for m in os.getenv(name, default).split(",") if m.strip()]
 
 
-MODELS = _list("SCOUT_MODELS", "llama-3.3-70b-versatile,openai/gpt-oss-120b,llama-3.1-8b-instant")
+MODELS = _list("SCOUT_MODELS", "openai/gpt-oss-120b,qwen/qwen3.8-27b,openai/gpt-oss-20b")
 BATCH_MODELS = _list("SCOUT_BATCH_MODELS",
-                     "meta-llama/llama-4-scout-17b-16e-instruct,llama-3.1-8b-instant,llama-3.3-70b-versatile")
+                     "openai/gpt-oss-20b,qwen/qwen3.8-27b,openai/gpt-oss-120b")
 MIN_POSTINGS = int(os.getenv("SCOUT_MIN_POSTINGS", "30"))   # "enough postings" threshold
 MAX_RETRIES = 2                                              # broaden at most twice (spec)
 MAX_CLARIFY_ROUNDS = 2                                       # ask, re-ask once on a vague answer, then assume
