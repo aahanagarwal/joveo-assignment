@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.cache/
+data/
+runs/
+.pytest_cache/
+*.pdf
+PLAN.md
+.claude/
