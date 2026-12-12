@@ -1,0 +1,43 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	load_prefs(load_prefs)
+	intake(intake)
+	clarify(clarify)
+	plan(plan)
+	review_plan(review_plan)
+	fetch_agent(fetch_agent)
+	tools(tools<hr/><small><em>__tools = search_jobs</em></small>)
+	collect(collect)
+	broaden(broaden)
+	analyse_batch(analyse_batch)
+	merge(merge)
+	write_brief(write_brief)
+	save_prefs(save_prefs)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> load_prefs;
+	analyse_batch --> merge;
+	broaden --> fetch_agent;
+	clarify --> intake;
+	collect -.-> analyse_batch;
+	collect -.-> broaden;
+	collect -.-> merge;
+	fetch_agent -.-> collect;
+	fetch_agent -.-> tools;
+	intake -.-> clarify;
+	intake -.-> plan;
+	load_prefs --> intake;
+	merge --> write_brief;
+	plan --> review_plan;
+	review_plan --> fetch_agent;
+	tools --> fetch_agent;
+	write_brief --> save_prefs;
+	save_prefs --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+
