@@ -59,7 +59,7 @@ and zero results are all covered by offline tests. A Store remembers my currency
 | They ask | Short answer |
 |---|---|
 | Why a fixed rule for the outlook instead of the LLM? | It's reproducible and explainable; the LLM gives the reason and may override, but the rule's label is always shown |
-| Why batches of 25 when the spec says split above 200? | The real limit is Groq's free-tier tokens per minute, not the context window. Small batches also keep each call's output reliable, and with `Send` they run in parallel |
+| Why batches of 15 when the spec says split above 200? | The real limit is Groq's free-tier tokens per minute, not the context window. Small batches also keep each call's output reliable, and with `Send` they run in parallel |
 | How does resuming work? | `interrupt(payload)` saves a checkpoint and returns the payload to the caller. `Command(resume=value)` on the same `thread_id` re-runs that node, and `interrupt` returns the value |
 | What if the user's answer is vague? | Intake re-asks once (at most 2 rounds). Then it uses `assumptions_if_unanswered` and writes them into the run notes |
 | What if the LLM goes down? | Fallback model chain. Then deterministic fallbacks: a simple parser, plan-driven fetch, keyword skill matching, a template brief. The run always ends with a valid brief |

@@ -74,4 +74,4 @@ def build_persistent_graph(db_path: str = config.DB_PATH):
     return build_graph(SqliteSaver(conn, serde=SERDE), store), store
 
 
-RUN_CONFIG = {"recursion_limit": 80, "max_concurrency": 4}
+RUN_CONFIG = {"recursion_limit": 80, "max_concurrency": 2}

@@ -30,6 +30,7 @@ class ScoutState(TypedDict, total=False):
     round_start: int                                   # index in messages where the current fetch round began
     tool_calls_this_round: int
     postings: list[Posting]                            # deduped, relevance-filtered postings so far
+    market: dict                                       # largest Adzuna total-match count: {title, total, days}
     fetched_total: int                                 # raw results returned by the API, before dedupe/filter
     fetch_retries: int                                 # broaden count, 0..2
     # analysis (Send fan-out writes here in parallel)

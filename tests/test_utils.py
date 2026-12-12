@@ -31,4 +31,5 @@ def test_quartiles_and_outliers():
 def test_relevance_filter():
     assert is_relevant_title("Senior Data Analyst", ["Data Analyst"])
     assert is_relevant_title("Data Analytics Specialist", ["Data Analyst"])
+    assert is_relevant_title("Sr. SW Engineer (Full Stack)", ["Software Engineer"])
     assert not is_relevant_title("Business Development Executive", ["Data Analyst"])

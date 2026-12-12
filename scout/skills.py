@@ -38,6 +38,10 @@ ALIASES = {
     "linux": "Linux", "terraform": "Terraform", "snowflake": "Snowflake", "dbt": "dbt", "airflow": "Airflow",
     "apache airflow": "Airflow", "looker": "Looker", "salesforce": "Salesforce", "sap": "SAP",
 }
+# Restatements of the job itself, not skills an employer screens for.
+GENERIC = {"data analysis", "data analytics", "analytics", "analysis", "data", "reporting", "engineering", "software",
+           "development", "software development", "programming", "coding", "it", "technology", "business", "research",
+           "management", "problem solving", "teamwork", "analytical skills", "attention to detail", "hard working"}
 _PUNCT = re.compile(r"[\s_]+")
 
 
@@ -47,7 +51,7 @@ def normalise(skill: str) -> str:
 
 def canonical(skill: str) -> str | None:
     n = normalise(skill)
-    if not n or len(n) > 40:
+    if not n or len(n) > 40 or n in GENERIC:
         return None
     if n in ALIASES:
         return ALIASES[n]

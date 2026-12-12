@@ -1,0 +1,480 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "summary": "The Bangalore market shows strong demand with 212 live postings for Data Analyst roles and 62 distinct employers hiring. Fresh activity is evident as 37% of the 76 recent postings were added in the last week, underscoring a competitive hiring environment.",
+  "insights": [
+    {
+      "text": "Adzuna lists 212 live postings matching 'Data Analyst' in Bangalore from the last 30 days, indicating strong market demand.",
+      "confidence": "High",
+      "postings": 212,
+      "fact_id": "market"
+    },
+    {
+      "text": "There are 76 relevant postings posted in the last 30 days, showing solid hiring activity.",
+      "confidence": "High",
+      "postings": 76,
+      "fact_id": "volume"
+    },
+    {
+      "text": "37% of postings (28 of 76) were posted in the last 7 days, highlighting fresh and ongoing recruitment.",
+      "confidence": "High",
+      "postings": 76,
+      "fact_id": "recency"
+    },
+    {
+      "text": "62 distinct employers are hiring, with the top three accounting for 11% of postings, reflecting broad competition among companies.",
+      "confidence": "High",
+      "postings": 76,
+      "fact_id": "employers"
+    },
+    {
+      "text": "Median disclosed pay is INR 11.0 lakh a year; the middle 50% ranges from INR 9.8 lakh to INR 11.9 lakh.",
+      "confidence": "Low",
+      "postings": 4,
+      "fact_id": "salary"
+    },
+    {
+      "text": "Only 7% of postings (5 of 76) disclose pay, indicating limited salary transparency.",
+      "confidence": "High",
+      "postings": 76,
+      "fact_id": "disclosure"
+    }
+  ],
+  "recommendations": {
+    "job_title": "Data Analyst",
+    "salary_band": {
+      "low": 975000.0,
+      "median": 1100000.0,
+      "high": 1187500.0,
+      "currency": "INR",
+      "period": "annual",
+      "sample_size": 5,
+      "note": "Only 5 disclosed salaries: directional"
+    },
+    "top_skills": [
+      "SQL",
+      "Python",
+      "Excel",
+      "Power BI",
+      "SAS",
+      "PySpark"
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Competitive",
+    "reason": "Signals: moderate demand (212 live postings) and 62 employers competing",
+    "rule_suggestion": "Competitive"
+  },
+  "run_notes": {
+    "questions": [],
+    "postings_fetched": 181,
+    "postings_analysed": 138,
+    "search_retries": 0,
+    "search_plan": {
+      "titles": [
+        "Data Analyst",
+        "Analytics Analyst",
+        "BI Analyst",
+        "Data Insights Analyst",
+        "Reporting Analyst"
+      ],
+      "location": "Bangalore",
+      "country": "in",
+      "fallback_location": "Karnataka",
+      "max_days_old": 30,
+      "target_postings": 150,
+      "rationale": "These titles are common synonyms for the Data Analyst role used by employers in Bangalore, covering analytics, business intelligence, and reporting focus."
+    },
+    "assumptions": [
+      "Skill shares come from Adzuna's 500-character description snippets, so they are lower bounds: skills listed later in a full ad are not seen"
+    ],
+    "errors": [],
+    "data_source": "Adzuna API",
+    "generated_at": "2026-12-12T07:45:20+00:00"
+  },
+  "stats": {
+    "relevant_postings": 76,
+    "fetched_postings": 138,
+    "currency": "INR",
+    "recency": {
+      "last_7_days": 28,
+      "last_30_days": 76,
+      "pct_last_7_days": 37
+    },
+    "distinct_employers": 62,
+    "top_employers": [
+      {
+        "name": "Eurofins GSC IT DC",
+        "postings": 4
+      },
+      {
+        "name": "Smiths Detection",
+        "postings": 2
+      },
+      {
+        "name": "Euromonitor",
+        "postings": 2
+      },
+      {
+        "name": "HyrHub",
+        "postings": 2
+      },
+      {
+        "name": "Labcorp",
+        "postings": 2
+      }
+    ],
+    "market_total": {
+      "title": "Data Analyst",
+      "total": 212,
+      "days": 30,
+      "where": "Bangalore"
+    },
+    "salary": {
+      "currency": "INR",
+      "period": "annual",
+      "disclosed": 5,
+      "disclosure_pct": 7,
+      "excluded_predicted": 0,
+      "outliers_dropped": 1,
+      "source_periods": {
+        "monthly": 1,
+        "annual": 4
+      },
+      "converted_from": null,
+      "p25": 975000,
+      "median": 1100000,
+      "p75": 1187500,
+      "spread": 0.19
+    },
+    "postings_with_skill_data": 76,
+    "skills": [
+      {
+        "skill": "SQL",
+        "postings": 35,
+        "pct": 46
+      },
+      {
+        "skill": "Python",
+        "postings": 15,
+        "pct": 20
+      },
+      {
+        "skill": "Excel",
+        "postings": 9,
+        "pct": 12
+      },
+      {
+        "skill": "Power BI",
+        "postings": 9,
+        "pct": 12
+      },
+      {
+        "skill": "SAS",
+        "postings": 4,
+        "pct": 5
+      },
+      {
+        "skill": "PySpark",
+        "postings": 3,
+        "pct": 4
+      },
+      {
+        "skill": "Data Science",
+        "postings": 3,
+        "pct": 4
+      },
+      {
+        "skill": "Statistics",
+        "postings": 3,
+        "pct": 4
+      },
+      {
+        "skill": "AI",
+        "postings": 3,
+        "pct": 4
+      },
+      {
+        "skill": "Tableau",
+        "postings": 2,
+        "pct": 3
+      },
+      {
+        "skill": "Business Intelligence",
+        "postings": 2,
+        "pct": 3
+      },
+      {
+        "skill": "Adobe Customer Journey Analytics",
+        "postings": 1,
+        "pct": 1
+      },
+      {
+        "skill": "HTML",
+        "postings": 1,
+        "pct": 1
+      },
+      {
+        "skill": "CSS",
+        "postings": 1,
+        "pct": 1
+      },
+      {
+        "skill": "JavaScript",
+        "postings": 1,
+        "pct": 1
+      }
+    ],
+    "contract_time": {
+      "full_time": 42
+    },
+    "work_mode": {
+      "onsite": 7
+    },
+    "outlook_signals": {
+      "score": 2,
+      "suggested": "Competitive",
+      "reasons": [
+        "moderate demand (212 live postings)",
+        "62 employers competing"
+      ]
+    },
+    "facts": [
+      {
+        "id": "market",
+        "text": "Adzuna lists 212 live postings matching 'Data Analyst' in Bangalore from the last 30 days",
+        "n": 212,
+        "confidence": "High",
+        "evidence": []
+      },
+      {
+        "id": "volume",
+        "text": "76 relevant postings found (76 posted in the last 30 days)",
+        "n": 76,
+        "confidence": "High",
+        "evidence": [
+          "5969568911",
+          "5983734064",
+          "5989783492",
+          "5987239980",
+          "5972370915",
+          "5982300432",
+          "5963066900",
+          "5964774530",
+          "6000805227",
+          "5972408749",
+          "5979238099",
+          "5995666089",
+          "6000804540",
+          "5996767200",
+          "5987233012",
+          "5988869393",
+          "5996252513",
+          "5997996462",
+          "5991319463",
+          "5986177203",
+          "5970531286",
+          "5994548741",
+          "5973111570",
+          "5990723811",
+          "5987462482"
+        ]
+      },
+      {
+        "id": "recency",
+        "text": "37% of postings (28 of 76) were posted in the last 7 days",
+        "n": 76,
+        "confidence": "High",
+        "evidence": [
+          "6000805227",
+          "5995666089",
+          "6000804540",
+          "5996767200",
+          "5996252513",
+          "5997996462",
+          "5991319463",
+          "5994548741",
+          "5990723811",
+          "6000805333",
+          "5993508417",
+          "5996926719",
+          "5993356835",
+          "5996255177",
+          "6000795354",
+          "5990446844",
+          "6000805352",
+          "5997830362",
+          "5995662848",
+          "5996248488",
+          "5998095029",
+          "5998138358",
+          "5994272064",
+          "5996267978",
+          "5999171090"
+        ]
+      },
+      {
+        "id": "employers",
+        "text": "62 distinct employers are hiring; top 3: Eurofins GSC IT DC (4), Smiths Detection (2), Euromonitor (2), together 11% of postings",
+        "n": 76,
+        "confidence": "High",
+        "evidence": [
+          "5969568911",
+          "5983734064",
+          "5996767200",
+          "5988869393",
+          "5986177203",
+          "5988869388",
+          "5993356835",
+          "5969568913"
+        ]
+      },
+      {
+        "id": "disclosure",
+        "text": "7% of postings (5 of 76) disclose pay (0 Adzuna-estimated salaries excluded)",
+        "n": 76,
+        "confidence": "High",
+        "evidence": [
+          "5987233012",
+          "5997996462",
+          "5964494066",
+          "5963084588",
+          "5967974292"
+        ]
+      },
+      {
+        "id": "salary",
+        "text": "Median disclosed pay is INR 11.0 lakh a year; middle 50% is INR 9.8 lakh to INR 11.9 lakh (from 4 postings)",
+        "n": 4,
+        "confidence": "Low",
+        "evidence": [
+          "5987233012",
+          "5997996462",
+          "5964494066",
+          "5963084588",
+          "5967974292"
+        ]
+      },
+      {
+        "id": "skill_1",
+        "text": "SQL is requested in 35 of 76 postings (46%)",
+        "n": 35,
+        "confidence": "High",
+        "evidence": [
+          "6000805333",
+          "6000805352",
+          "6000805227",
+          "6000795354",
+          "5999171090",
+          "5998138358",
+          "5998119869",
+          "5998095029",
+          "5997996462",
+          "5997830362",
+          "5996926719",
+          "5996767200",
+          "5996267978",
+          "5996255177",
+          "5996252513",
+          "5996248488",
+          "5995666089",
+          "5995662848",
+          "5994548741",
+          "5994272064",
+          "5993508417",
+          "5993356835",
+          "5987233012",
+          "5983734064",
+          "5983333533"
+        ]
+      },
+      {
+        "id": "skill_2",
+        "text": "Python is requested in 15 of 76 postings (20%)",
+        "n": 15,
+        "confidence": "Medium",
+        "evidence": [
+          "6000805333",
+          "6000805227",
+          "6000795354",
+          "5999171090",
+          "5998119869",
+          "5997996462",
+          "5997830362",
+          "5996767200",
+          "5996252513",
+          "5996248488",
+          "5995662848",
+          "5965395340",
+          "5964782207",
+          "5964774530",
+          "5964494066"
+        ]
+      },
+      {
+        "id": "skill_3",
+        "text": "Excel is requested in 9 of 76 postings (12%)",
+        "n": 9,
+        "confidence": "Medium",
+        "evidence": [
+          "6000805333",
+          "5999171090",
+          "5998138358",
+          "5998095029",
+          "5997830362",
+          "5996926719",
+          "5967963685",
+          "5966103129",
+          "5964769841"
+        ]
+      },
+      {
+        "id": "skill_4",
+        "text": "Power BI is requested in 9 of 76 postings (12%)",
+        "n": 9,
+        "confidence": "Medium",
+        "evidence": [
+          "5998138358",
+          "5998095029",
+          "5997996462",
+          "5996926719",
+          "5996767200",
+          "5995662848",
+          "5988869388",
+          "5987233012",
+          "5983734064"
+        ]
+      },
+      {
+        "id": "skill_5",
+        "text": "SAS is requested in 4 of 76 postings (5%)",
+        "n": 4,
+        "confidence": "Low",
+        "evidence": [
+          "6000805333",
+          "6000805227",
+          "6000795354",
+          "5964494066"
+        ]
+      },
+      {
+        "id": "skill_6",
+        "text": "PySpark is requested in 3 of 76 postings (4%)",
+        "n": 3,
+        "confidence": "Low",
+        "evidence": [
+          "6000805227",
+          "5998119869",
+          "5997996462"
+        ]
+      },
+      {
+        "id": "work_mode",
+        "text": "Onsite is the most stated work mode: 7 of 7 postings that state one",
+        "n": 7,
+        "confidence": "Low",
+        "evidence": []
+      }
+    ]
+  }
+}

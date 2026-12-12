@@ -30,6 +30,7 @@ def test_clear_request_goes_straight_through(offline):
     assert "Cobol" not in b.recommendations.top_skills                      # skills must exist in data
     assert b.stats["salary"]["excluded_predicted"] == 30
     assert out["brief_markdown"].startswith("# Talent market brief")
+    assert b.stats["market_total"]["total"] == 120 and any(i.fact_id == "market" for i in b.insights)
 
 
 def test_ambiguous_request_pauses_and_resumes(offline):
@@ -93,7 +94,7 @@ def test_more_than_200_postings_are_batched(offline, monkeypatch):
     app = build_graph()
     out, _, _ = run(app, {"raw_request": "Data Analyst, Bangalore", "auto_approve": True}, "t8")
     batches = [t for t in out["trace"] if t.startswith("Analysed batch")]
-    assert len(batches) == 6   # fallback fetches target (150) -> 6 batches of 25
+    assert len(batches) == 10  # fallback fetches target (150) -> 10 batches of 15
 
 
 def test_api_errors_are_reported_not_fatal(offline, monkeypatch):

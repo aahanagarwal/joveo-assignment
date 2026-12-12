@@ -95,7 +95,7 @@ def search_jobs(what: str, where: str, country: str, page: int = 1, max_days_old
         page: results page, 1-based, 50 postings per page
         max_days_old: only postings newer than this many days
     """
-    params = {"what": what, "results_per_page": 50, "max_days_old": max_days_old, "sort_by": "date"}
+    params = {"what": what, "results_per_page": 50, "max_days_old": max_days_old, "sort_by": "relevance"}  # date order would bias recency stats
     if where:
         params["where"] = where
     try:

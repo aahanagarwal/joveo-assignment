@@ -34,6 +34,9 @@ def _ask_plan(payload):
     p = payload["plan"]
     print(f"\n? Search plan: titles={p['titles']}, location='{p['location'] or p['country']}', "
           f"last {p['max_days_old']} days, target {p['target_postings']}")
+    if not sys.stdin.isatty():           # scripted run: approve as-is
+        print("  > (approved)")
+        return {"action": "approve"}
     reply = input("  Enter to approve, or type new comma-separated titles: ").strip()
     if not reply:
         return {"action": "approve"}

@@ -45,7 +45,7 @@ def load_prefs(state: ScoutState, *, store: BaseStore) -> dict:
     item = store.get(("prefs", _uid(state)), "defaults")
     prefs = item.value if item else {}
     note = f"Loaded preferences: {prefs}" if prefs else "No saved preferences for this user"
-    return {"prefs": prefs, "trace": [note], "clarify_rounds": 0, "qa_log": [], "fetch_retries": 0, "postings": [], "fetched_total": 0}
+    return {"prefs": prefs, "trace": [note], "clarify_rounds": 0, "qa_log": [], "fetch_retries": 0, "postings": [], "fetched_total": 0, "market": {}}
 
 
 def save_prefs(state: ScoutState, *, store: BaseStore) -> dict:
@@ -76,6 +76,12 @@ def _rule_ambiguities(req: HiringRequest, asked: list[str]) -> list[tuple[str, s
     if not req.location.strip() and "where" not in asked_text and "location" not in asked_text:
         out.append(("No location given", "Which city or country should I search?", "Searched the whole country"))
     return out
+
+
+def _looks_specific(req: HiringRequest) -> bool:
+    words = re.findall(r"[a-z]+", req.role.lower())
+    loc = req.location.strip().lower()
+    return len(words) >= 2 and bool(loc) and loc not in US_STATES and not _rule_ambiguities(req, [])
 
 
 def _fallback_parse(raw: str) -> HiringRequest:
@@ -110,6 +116,10 @@ def intake(state: ScoutState) -> dict:
 
     questions, fallbacks = list(a.questions), list(a.assumptions_if_unanswered)
     is_clear = a.is_clear and not questions
+    if not is_clear and rounds == 0 and _looks_specific(req):
+        # Guard against over-asking: a qualified role in a named city/region is searchable as is.
+        assumptions += [f"Treated '{req.role}, {req.location}' as specific; skipped the model's optional questions"] if questions else []
+        questions, is_clear = [], True
     if rounds == 0:
         for _, q, fb in _rule_ambiguities(req, [x.question for x in qa] + questions):
             if len(questions) < 3:
@@ -161,7 +171,9 @@ def plan(state: ScoutState) -> dict:
     except llm.LLMUnavailable as e:
         errors.append(f"Planner LLM unavailable, used the raw role as the only title: {e}")
         p = SearchPlan(titles=[req.role], location=req.location, country=req.country)
-    p = p.model_copy(update={"country": req.country, "target_postings": min(p.target_postings, config.MAX_ANALYSED)})
+    titles = list(dict.fromkeys(t.strip() for t in p.titles if t.strip()))   # models sometimes repeat a title
+    p = p.model_copy(update={"titles": titles, "country": req.country,
+                             "target_postings": min(p.target_postings, config.MAX_ANALYSED)})
     return {"plan": p, "errors": errors,
             "trace": [f"Search plan: {', '.join(p.titles)} in '{p.location or p.country}', last {p.max_days_old} days"]}
 
@@ -224,17 +236,19 @@ def route_tools(state: ScoutState) -> str:
     return "tools" if isinstance(last, AIMessage) and last.tool_calls else "collect"
 
 
+ABBREV = {"sw": "software", "swe": "software engineer", "dev": "developer", "eng": "engineer", "engg": "engineer",
+          "mgr": "manager", "rn": "registered nurse", "qa": "quality", "ml": "machine learning", "bi": "business intelligence"}
+
+
 def _stems(text: str) -> set[str]:
-    return {w[:5] for w in re.findall(r"[a-z0-9+#]+", text.lower()) if w not in SENIORITY_WORDS and len(w) > 1}
+    words = " ".join(ABBREV.get(w, w) for w in re.findall(r"[a-z0-9+#]+", text.lower())).split()
+    return {w[:5] for w in words if w not in SENIORITY_WORDS and len(w) > 1}
 
 
 def is_relevant_title(title: str, plan_titles: list[str]) -> bool:
+    """Cheap pre-filter: drop titles sharing no word with any search title. The LLM makes the final call per posting."""
     got = _stems(title)
-    for t in plan_titles:
-        want = _stems(t)
-        if want and len(want & got) >= min(2, len(want)):
-            return True
-    return False
+    return any(_stems(t) & got for t in plan_titles)
 
 
 def _dedupe_key(p: Posting) -> str:
@@ -249,11 +263,16 @@ def collect(state: ScoutState) -> dict:
     seen_ids, seen_keys = {x.id for x in existing}, {_dedupe_key(x) for x in existing}
     raw = dups = off = 0
     errors = []
+    market = dict(state.get("market") or {})
     for m in state.get("messages", [])[start:]:
         if not isinstance(m, ToolMessage):
             continue
         if str(m.content).startswith("ERROR"):
             errors.append(f"Jobs API: {str(m.content)[:140]}")
+        hit = re.match(r"'(.+?)' in .*?total matching: (\d+)", str(m.content))
+        if hit and int(hit.group(2)) > market.get("total", -1):
+            market = {"title": hit.group(1), "total": int(hit.group(2)), "days": p.max_days_old,
+                      "where": p.location or p.country.upper()}
         for d in m.artifact or []:
             raw += 1
             post = Posting(**d)
@@ -266,7 +285,7 @@ def collect(state: ScoutState) -> dict:
                 off += 1
                 continue
             existing.append(post)
-    return {"postings": existing, "errors": errors, "fetched_total": state.get("fetched_total", 0) + raw,
+    return {"postings": existing, "errors": errors, "market": market, "fetched_total": state.get("fetched_total", 0) + raw,
             "trace": [f"Collected {raw} results: {dups} duplicates, {off} off-target titles removed; "
                       f"{len(existing)} relevant postings in total"]}
 
@@ -307,11 +326,11 @@ def broaden(state: ScoutState) -> dict:
 def analyse_batch(inp: BatchInput) -> dict:
     batch = inp["batch"]
     text = "\n\n".join(f"posting_id: {p.id}\ntitle: {p.title}\ncompany: {p.company}\n"
-                       f"salary text: {p.salary_min}-{p.salary_max}\ndescription: {p.description[:400]}" for p in batch)
+                       f"salary text: {p.salary_min}-{p.salary_max}\ndescription: {p.description[:500]}" for p in batch)
     msgs = [SystemMessage(prompts.ANALYSE.format(role=inp["role"])), HumanMessage(text)]
     errors = []
     try:
-        out: BatchAnalysis = llm.structured_call(BatchAnalysis, msgs, models=config.BATCH_MODELS)
+        out: BatchAnalysis = llm.structured_call(BatchAnalysis, msgs, models=config.BATCH_MODELS, strict_json=True)
         got = {a.posting_id: a for a in out.items}
     except llm.LLMUnavailable as e:
         got = {}
@@ -319,7 +338,9 @@ def analyse_batch(inp: BatchInput) -> dict:
     items, filled = [], 0
     for p in batch:   # one result per posting; anything the model skipped falls back to the lexicon
         if p.id in got:
-            items.append(got[p.id])
+            # union with the lexicon: the LLM finds unusual skills, the lexicon never misses a known tool it skipped
+            a = got[p.id]
+            items.append(a.model_copy(update={"skills": a.skills + lexicon_skills(f"{p.title} {p.description}")}))
         else:
             filled += 1
             items.append(PostingAnalysis(posting_id=p.id, relevant=True, skills=lexicon_skills(f"{p.title} {p.description}")))
@@ -330,7 +351,8 @@ def analyse_batch(inp: BatchInput) -> dict:
 def merge(state: ScoutState) -> dict:
     req: HiringRequest = state["request"]
     analyses = {a.posting_id: a for a in state.get("analyses", [])}
-    stats, facts = compute(state.get("postings", []), analyses, req.country, req.currency, req.seniority)
+    stats, facts = compute(state.get("postings", []), analyses, req.country, req.currency, req.seniority,
+                           market=state.get("market"))
     dropped = sum(1 for a in analyses.values() if not a.relevant)
     return {"stats": stats, "facts": facts,
             "trace": [f"Merged {len(analyses)} analyses ({dropped} judged off-role); "
@@ -364,6 +386,9 @@ def write_brief(state: ScoutState) -> dict:
     if n < config.MIN_POSTINGS:
         extra_assumptions.append(f"Only {n} relevant postings after {state.get('fetch_retries', 0)} broadened "
                                  f"search(es); below the {config.MIN_POSTINGS}-posting threshold, so treat findings as directional")
+    if stats.get("skills"):
+        extra_assumptions.append("Skill shares come from Adzuna's 500-character description snippets, so they are "
+                                 "lower bounds: skills listed later in a full ad are not seen")
     if stats.get("salary", {}).get("converted_from"):
         extra_assumptions.append(f"Pay converted from {stats['salary']['converted_from']} to {stats['currency']} "
                                  f"at a fixed approximate rate")
@@ -405,7 +430,7 @@ def write_brief(state: ScoutState) -> dict:
             used.add(f["id"])
             text = ins.statement if _check_numbers(ins.statement, numbers_in(f["text"])) else f["text"]
             insights.append(Insight(text=text, confidence=f["confidence"], postings=f["n"], fact_id=f["id"]))
-        for key in ("volume", "salary"):             # the two headline facts are always present
+        for key in ("salary", "volume", "market"):   # headline facts are always present
             if key in by and key not in used:
                 f = by[key]
                 insights.insert(0, Insight(text=f["text"], confidence=f["confidence"], postings=f["n"], fact_id=key))

@@ -41,7 +41,7 @@ class FakeAdzuna:
         return {"count": self.total, "results": make_jobs(n, self.title, start, **self.kw)}
 
 
-def fake_structured(schema, messages, models=None):
+def fake_structured(schema, messages, models=None, strict_json=False):
     text = "\n".join(str(m.content) for m in messages)
     human = str(messages[-1].content)
     if schema is IntakeAssessment:

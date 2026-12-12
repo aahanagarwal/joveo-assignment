@@ -102,7 +102,7 @@ graph TD
 1. **`route_after_intake`**: `clarify` if the request is ambiguous. It asks at most twice; after that, the agent uses its
    stated assumptions and records them in the run notes.
 2. **`route_after_collect`**: `broaden` if fewer than 30 relevant postings were found and fewer than 2 retries have been used.
-   Otherwise the postings are split into batches of 25 and fanned out to `analyse_batch` with `Send`. With zero postings
+   Otherwise the postings are split into batches of 15 and fanned out to `analyse_batch` with `Send`. With zero postings
    the run skips straight to `merge`, which still produces a valid brief explaining why.
 3. `route_tools`: the standard agent loop (keep calling tools, or stop and collect).
 
@@ -144,7 +144,7 @@ which is fine for a client conversation. Below 10, one posting moves the number 
 test downgrades bands that mix very different jobs, for example contract and permanent, or two seniority levels.
 
 ### Hiring outlook
-A transparent rule computes a score from demand signals: volume (≥ 100 postings: +2, ≥ 40: +1), employer competition
+A transparent rule computes a score from demand signals: market volume, i.e. Adzuna's total-match count for the main title (≥ 500 live postings: +2, ≥ 100: +1), employer competition
 (≥ 30 distinct employers: +1), urgency (≥ 40% posted in the last week: +1) and seniority (senior or lead: +1). A score of
 4 or more means Hard to fill, 2 or more means Competitive, otherwise Favourable. The LLM writes the one-line reason and
 may override the label only when the facts contradict it. The rule's suggestion is always shown next to the final label.
@@ -152,7 +152,7 @@ may override the label only when the facts contradict it. The rule's suggestion 
 ### Edge cases
 | Case | Handling |
 |---|---|
-| More than 200 postings | Batches of 25 analysed in parallel with `Send`; at most 300 postings analysed (newest first) |
+| More than 200 postings | Batches of 15 analysed in parallel with `Send`; at most 300 postings analysed (newest first) |
 | Niche role or small town | Broadens twice (titles and date window, then the broader location), then continues; the brief says the evidence is thin and every tag drops to Low |
 | Vague request or vague answer | Asks once, re-asks once, then uses the stated assumption and records it |
 | Hourly vs annual pay, missing pay | The period comes from the posting text, then the LLM, then the size of the number, and is converted to annual. Adzuna's *predicted* salaries are excluded. Outliers beyond 3× the IQR are dropped. Disclosure % is reported |
@@ -177,6 +177,8 @@ docs/    WRITEUP.md  DEMO_SCRIPT.md  graph.mmd
 - **Salary sample.** Excluding Adzuna's predicted salaries keeps the band honest but can leave few data points in
   markets where pay is rarely disclosed (common in India). The band is labelled with its sample size.
 - **Currency conversion** uses a fixed approximate rate table, clearly labelled. The default is the market's local currency.
+- **Volume uses Adzuna's total-match count**, which reflects keyword matching, so it can include near-miss titles. The
+  analysed sample (≤ 300 postings, relevance-ordered) is what every other figure is computed from.
 - **Demand only.** Adzuna has postings, not candidates, so the outlook infers talent scarcity from employer demand.
   A real supply signal (applicants per posting, LinkedIn talent pool) would sharpen it.
 - **Groq free tier** has tokens-per-minute limits. Large runs slow down on 429s, which the client retries automatically.

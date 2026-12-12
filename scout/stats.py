@@ -56,7 +56,8 @@ def numbers_in(text: str) -> set[str]:
 
 
 def compute(postings: list[Posting], analyses: dict[str, PostingAnalysis], country: str,
-            want_currency: str | None, seniority: str = "any", now: datetime | None = None) -> tuple[dict, list[dict]]:
+            want_currency: str | None, seniority: str = "any", now: datetime | None = None,
+            market: dict | None = None) -> tuple[dict, list[dict]]:
     now = now or datetime.now(timezone.utc)
     local_cur = config.COUNTRY_CURRENCY.get(country, "USD")
     cur = want_currency if want_currency in config.USD_PER_UNIT and local_cur in config.USD_PER_UNIT else local_cur
@@ -86,6 +87,11 @@ def compute(postings: list[Posting], analyses: dict[str, PostingAnalysis], count
     stats["distinct_employers"] = len(employers)
     stats["top_employers"] = [{"name": c, "postings": k} for c, k in top]
 
+    if market and market.get("total"):
+        t = market["total"]
+        stats["market_total"] = market
+        fact("market", f"Adzuna lists {t} live postings matching '{market['title']}' in {market['where']} "
+                       f"from the last {market['days']} days", t, volume_confidence(t), [])
     fact("volume", f"{n} relevant postings found ({len(last30)} posted in the last 30 days)", n,
          volume_confidence(n), ids)
     fact("recency", f"{pct7}% of postings ({len(last7)} of {n}) were posted in the last 7 days", n,
@@ -146,17 +152,19 @@ def compute(postings: list[Posting], analyses: dict[str, PostingAnalysis], count
         fact("work_mode", f"{m.capitalize()} is the most stated work mode: {k} of {known} postings that state one",
              known, volume_confidence(known), [])
 
-    stats["outlook_signals"] = outlook_signals(n, len(employers), pct7, seniority)
+    total = (market or {}).get("total") or 0
+    stats["outlook_signals"] = outlook_signals(max(total, n), len(employers), pct7, seniority)
     return stats, facts
 
 
-def outlook_signals(n: int, distinct: int, pct7: int, seniority: str) -> dict:
-    """Rule-based outlook from demand-side signals. Score >=4 Hard to fill, >=2 Competitive, else Favourable."""
+def outlook_signals(volume: int, distinct: int, pct7: int, seniority: str) -> dict:
+    """Rule-based outlook from demand-side signals. Score >=4 Hard to fill, >=2 Competitive, else Favourable.
+    volume = Adzuna's total match count for the main title (our sample is capped, the market count is not)."""
     reasons, score = [], 0
-    if n >= 100:
-        score += 2; reasons.append(f"high volume ({n} postings)")
-    elif n >= 40:
-        score += 1; reasons.append(f"moderate volume ({n} postings)")
+    if volume >= 500:
+        score += 2; reasons.append(f"high demand ({volume} live postings)")
+    elif volume >= 100:
+        score += 1; reasons.append(f"moderate demand ({volume} live postings)")
     if distinct >= 30:
         score += 1; reasons.append(f"{distinct} employers competing")
     if pct7 >= 40:

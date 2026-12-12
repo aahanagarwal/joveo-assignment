@@ -1,0 +1,563 @@
+{
+  "role": "Software Engineer",
+  "location": "Austin, Texas",
+  "summary": "Austin’s market is extremely active, with 1051 live Software Engineer postings in the past month and 72 employers competing for talent. Nearly half of the 145 recent postings (71 of 145) were added in the last week, and the median disclosed salary sits at USD 169k a year. This high volume and rapid turnover make the market highly competitive and hard to fill.",
+  "insights": [
+    {
+      "text": "145 relevant postings found (144 posted in the last 30 days)",
+      "confidence": "High",
+      "postings": 145,
+      "fact_id": "volume"
+    },
+    {
+      "text": "There are 1051 live Software Engineer postings in Austin, Texas from the last 30 days, indicating a very high demand for talent.",
+      "confidence": "High",
+      "postings": 1051,
+      "fact_id": "market"
+    },
+    {
+      "text": "Seventy‑two distinct employers are hiring, with Elastic, Oracle and Amazon accounting for 22% of all postings.",
+      "confidence": "High",
+      "postings": 145,
+      "fact_id": "employers"
+    },
+    {
+      "text": "The median disclosed salary is USD 169k a year, with the middle 50% ranging from USD 168k to USD 192k.",
+      "confidence": "High",
+      "postings": 28,
+      "fact_id": "salary"
+    },
+    {
+      "text": "Python appears in 21 of the 145 postings, making it the most frequently requested language.",
+      "confidence": "Medium",
+      "postings": 21,
+      "fact_id": "skill_1"
+    },
+    {
+      "text": "Java is listed in 18 of the 145 postings, showing strong demand for Java expertise.",
+      "confidence": "Medium",
+      "postings": 18,
+      "fact_id": "skill_2"
+    },
+    {
+      "text": "Remote work is the most common mode, mentioned in 9 of the 22 postings that specify a work arrangement.",
+      "confidence": "Medium",
+      "postings": 22,
+      "fact_id": "work_mode"
+    }
+  ],
+  "recommendations": {
+    "job_title": "Software Engineer",
+    "salary_band": {
+      "low": 167629.0,
+      "median": 169050.0,
+      "high": 191750.0,
+      "currency": "USD",
+      "period": "annual",
+      "sample_size": 30,
+      "note": "Middle 50% of disclosed salaries"
+    },
+    "top_skills": [
+      "Python",
+      "Java",
+      "AWS",
+      "C++",
+      "Elasticsearch",
+      "Communication"
+    ]
+  },
+  "hiring_outlook": {
+    "label": "Hard to fill",
+    "reason": "Signals: high demand (1051 live postings); 72 employers competing; 49% posted in the last week",
+    "rule_suggestion": "Hard to fill"
+  },
+  "run_notes": {
+    "questions": [
+      {
+        "question": "Which type of engineer: software, civil, mechanical, or other?",
+        "answer": "Software engineer"
+      },
+      {
+        "question": "Which city in Texas: Austin, Houston, Dallas, or another?",
+        "answer": "Austin"
+      }
+    ],
+    "postings_fetched": 162,
+    "postings_analysed": 147,
+    "search_retries": 0,
+    "search_plan": {
+      "titles": [
+        "Software Engineer",
+        "Software Developer",
+        "Software Engineer II",
+        "Software Engineer I",
+        "Software Engineer (Backend)"
+      ],
+      "location": "Austin, Texas",
+      "country": "us",
+      "fallback_location": "Texas",
+      "max_days_old": 30,
+      "target_postings": 150,
+      "rationale": "These titles are common variations employers use for the same software engineering role, covering generic and level‑based naming without adding seniority qualifiers."
+    },
+    "assumptions": [
+      "Skill shares come from Adzuna's 500-character description snippets, so they are lower bounds: skills listed later in a full ad are not seen"
+    ],
+    "errors": [],
+    "data_source": "Adzuna API",
+    "generated_at": "2026-12-12T07:37:59+00:00"
+  },
+  "stats": {
+    "relevant_postings": 145,
+    "fetched_postings": 147,
+    "currency": "USD",
+    "recency": {
+      "last_7_days": 71,
+      "last_30_days": 144,
+      "pct_last_7_days": 49
+    },
+    "distinct_employers": 72,
+    "top_employers": [
+      {
+        "name": "Elastic",
+        "postings": 12
+      },
+      {
+        "name": "Oracle",
+        "postings": 11
+      },
+      {
+        "name": "Amazon",
+        "postings": 9
+      },
+      {
+        "name": "Oracle Corporation",
+        "postings": 8
+      },
+      {
+        "name": "Charles Schwab",
+        "postings": 6
+      }
+    ],
+    "market_total": {
+      "title": "Software Engineer",
+      "total": 1051,
+      "days": 30,
+      "where": "Austin, Texas"
+    },
+    "salary": {
+      "currency": "USD",
+      "period": "annual",
+      "disclosed": 30,
+      "disclosure_pct": 21,
+      "excluded_predicted": 115,
+      "outliers_dropped": 2,
+      "source_periods": {
+        "annual": 28,
+        "daily": 2
+      },
+      "converted_from": null,
+      "p25": 167629,
+      "median": 169050,
+      "p75": 191750,
+      "spread": 0.14
+    },
+    "postings_with_skill_data": 145,
+    "skills": [
+      {
+        "skill": "Python",
+        "postings": 21,
+        "pct": 14
+      },
+      {
+        "skill": "Java",
+        "postings": 18,
+        "pct": 12
+      },
+      {
+        "skill": "AWS",
+        "postings": 10,
+        "pct": 7
+      },
+      {
+        "skill": "C++",
+        "postings": 10,
+        "pct": 7
+      },
+      {
+        "skill": "Elasticsearch",
+        "postings": 8,
+        "pct": 6
+      },
+      {
+        "skill": "Communication",
+        "postings": 6,
+        "pct": 4
+      },
+      {
+        "skill": "Linux",
+        "postings": 5,
+        "pct": 3
+      },
+      {
+        "skill": "Lucene",
+        "postings": 5,
+        "pct": 3
+      },
+      {
+        "skill": "AI",
+        "postings": 5,
+        "pct": 3
+      },
+      {
+        "skill": ".NET",
+        "postings": 5,
+        "pct": 3
+      },
+      {
+        "skill": "C#",
+        "postings": 5,
+        "pct": 3
+      },
+      {
+        "skill": "Oracle Cloud Infrastructure",
+        "postings": 4,
+        "pct": 3
+      },
+      {
+        "skill": "Generative AI",
+        "postings": 4,
+        "pct": 3
+      },
+      {
+        "skill": "Kafka",
+        "postings": 4,
+        "pct": 3
+      },
+      {
+        "skill": "GCP",
+        "postings": 3,
+        "pct": 2
+      }
+    ],
+    "contract_time": {
+      "full_time": 66
+    },
+    "work_mode": {
+      "remote": 9,
+      "hybrid": 5,
+      "onsite": 8
+    },
+    "outlook_signals": {
+      "score": 4,
+      "suggested": "Hard to fill",
+      "reasons": [
+        "high demand (1051 live postings)",
+        "72 employers competing",
+        "49% posted in the last week"
+      ]
+    },
+    "facts": [
+      {
+        "id": "market",
+        "text": "Adzuna lists 1051 live postings matching 'Software Engineer' in Austin, Texas from the last 30 days",
+        "n": 1051,
+        "confidence": "High",
+        "evidence": []
+      },
+      {
+        "id": "volume",
+        "text": "145 relevant postings found (144 posted in the last 30 days)",
+        "n": 145,
+        "confidence": "High",
+        "evidence": [
+          "5996272974",
+          "5996272946",
+          "5975947797",
+          "5994772344",
+          "5996233668",
+          "5994422570",
+          "5996234281",
+          "5994772126",
+          "5988225894",
+          "5977580690",
+          "5989975507",
+          "5993735106",
+          "5989978241",
+          "5989973342",
+          "5973283151",
+          "5993502432",
+          "5983861164",
+          "5983862005",
+          "5993502929",
+          "5983861431",
+          "5993502952",
+          "5993502930",
+          "5993502129",
+          "5993502878",
+          "5988076392"
+        ]
+      },
+      {
+        "id": "recency",
+        "text": "49% of postings (71 of 145) were posted in the last 7 days",
+        "n": 145,
+        "confidence": "High",
+        "evidence": [
+          "5996272974",
+          "5996272946",
+          "5994772344",
+          "5996233668",
+          "5994422570",
+          "5996234281",
+          "5994772126",
+          "5993735106",
+          "5993502432",
+          "5993502929",
+          "5993502952",
+          "5993502930",
+          "5993502129",
+          "5993502878",
+          "5998555187",
+          "5993502239",
+          "6000390924",
+          "5991299887",
+          "5991300544",
+          "5993502454",
+          "5993502328",
+          "5993502250",
+          "5993502921",
+          "5993502915",
+          "5998545109"
+        ]
+      },
+      {
+        "id": "employers",
+        "text": "72 distinct employers are hiring; top 3: Elastic (12), Oracle (11), Amazon (9), together 22% of postings",
+        "n": 145,
+        "confidence": "High",
+        "evidence": [
+          "5993502432",
+          "5993502929",
+          "5993502952",
+          "5993502930",
+          "5993502129",
+          "5993502878",
+          "5993502454",
+          "5993502328",
+          "5993502250",
+          "5993502921",
+          "5993502915",
+          "5993502319",
+          "5995890529",
+          "5997194182",
+          "5996261222",
+          "5999928581",
+          "5997432173",
+          "5998116810",
+          "5971557628",
+          "5973565856",
+          "5992220861",
+          "5994797181",
+          "5995877229",
+          "5977334831",
+          "5994381748"
+        ]
+      },
+      {
+        "id": "disclosure",
+        "text": "21% of postings (30 of 145) disclose pay (115 Adzuna-estimated salaries excluded)",
+        "n": 145,
+        "confidence": "High",
+        "evidence": [
+          "5996272974",
+          "5996272946",
+          "5975947797",
+          "5994422570",
+          "5989004465",
+          "5968756436",
+          "5995890529",
+          "5997432173",
+          "5971557628",
+          "5999028462",
+          "5973565856",
+          "5992220861",
+          "5992068209",
+          "5995877229",
+          "5994381748",
+          "5986059058",
+          "5973564614",
+          "5987573192",
+          "5973837587",
+          "5992181234",
+          "5990807873",
+          "5995879378",
+          "6000673483",
+          "5997015107",
+          "5999247465"
+        ]
+      },
+      {
+        "id": "salary",
+        "text": "Median disclosed pay is USD 169k a year; middle 50% is USD 168k to USD 192k (from 28 postings)",
+        "n": 28,
+        "confidence": "High",
+        "evidence": [
+          "5996272974",
+          "5996272946",
+          "5975947797",
+          "5994422570",
+          "5989004465",
+          "5968756436",
+          "5995890529",
+          "5997432173",
+          "5971557628",
+          "5999028462",
+          "5973565856",
+          "5992220861",
+          "5992068209",
+          "5995877229",
+          "5994381748",
+          "5986059058",
+          "5973564614",
+          "5987573192",
+          "5973837587",
+          "5992181234",
+          "5990807873",
+          "5995879378",
+          "6000673483",
+          "5997015107",
+          "5999247465"
+        ]
+      },
+      {
+        "id": "skill_1",
+        "text": "Python is requested in 21 of 145 postings (14%)",
+        "n": 21,
+        "confidence": "Medium",
+        "evidence": [
+          "5994795629",
+          "5993735106",
+          "5992379691",
+          "5989978241",
+          "5989975507",
+          "5987573192",
+          "5986059058",
+          "5983862005",
+          "5981934474",
+          "5981041986",
+          "5981041105",
+          "5981040699",
+          "5980531765",
+          "5979980897",
+          "5978026926",
+          "5977580690",
+          "5975258516",
+          "5975257758",
+          "5970617214",
+          "5969148398",
+          "5963697715"
+        ]
+      },
+      {
+        "id": "skill_2",
+        "text": "Java is requested in 18 of 145 postings (12%)",
+        "n": 18,
+        "confidence": "Medium",
+        "evidence": [
+          "5999247465",
+          "5998545109",
+          "5996234281",
+          "5991300544",
+          "5991299887",
+          "5989972318",
+          "5989970169",
+          "5989786559",
+          "5988264055",
+          "5986464696",
+          "5984912898",
+          "5981040699",
+          "5978627720",
+          "5977679654",
+          "5977334831",
+          "5977328600",
+          "5970640042",
+          "5970545868"
+        ]
+      },
+      {
+        "id": "skill_3",
+        "text": "AWS is requested in 10 of 145 postings (7%)",
+        "n": 10,
+        "confidence": "Medium",
+        "evidence": [
+          "5995879378",
+          "5995877229",
+          "5992220861",
+          "5992181234",
+          "5983861431",
+          "5983861164",
+          "5973837587",
+          "5971557628",
+          "5970640042",
+          "5970545868"
+        ]
+      },
+      {
+        "id": "skill_4",
+        "text": "C++ is requested in 10 of 145 postings (7%)",
+        "n": 10,
+        "confidence": "Medium",
+        "evidence": [
+          "5994422570",
+          "5993735106",
+          "5989978241",
+          "5989975507",
+          "5988076392",
+          "5980531765",
+          "5979980897",
+          "5977334831",
+          "5970617214",
+          "5963697715"
+        ]
+      },
+      {
+        "id": "skill_5",
+        "text": "Elasticsearch is requested in 8 of 145 postings (6%)",
+        "n": 8,
+        "confidence": "Medium",
+        "evidence": [
+          "5993502952",
+          "5993502929",
+          "5993502930",
+          "5993502878",
+          "5993502915",
+          "5993502432",
+          "5993502454",
+          "5993502129"
+        ]
+      },
+      {
+        "id": "skill_6",
+        "text": "Communication is requested in 6 of 145 postings (4%)",
+        "n": 6,
+        "confidence": "Medium",
+        "evidence": [
+          "5998729150",
+          "5993735106",
+          "5989978241",
+          "5989975507",
+          "5970617214",
+          "5963697715"
+        ]
+      },
+      {
+        "id": "work_mode",
+        "text": "Remote is the most stated work mode: 9 of 22 postings that state one",
+        "n": 22,
+        "confidence": "Medium",
+        "evidence": []
+      }
+    ]
+  }
+}
