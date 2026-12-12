@@ -1,0 +1,9 @@
+.venv
+.env
+.cache
+data
+runs
+tests
+samples
+docs
+*.pdf

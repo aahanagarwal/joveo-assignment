@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Talent Market Scout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>Talent Market Scout</div>
+    <nav>
+      <button class="link" id="show-graph" type="button">How it works</button>
+    </nav>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <form id="run-form" class="panel">
+        <label for="req" class="label">Hiring request</label>
+        <textarea id="req" rows="2" placeholder="Role, location — e.g. Data Analyst, Bangalore" required maxlength="300"></textarea>
+        <label class="check"><input type="checkbox" id="review" checked> Let me review the search plan</label>
+        <div class="row">
+          <label for="user" class="label small">User</label>
+          <input id="user" value="default" maxlength="64" pattern="[\w.\-]+" aria-describedby="prefs-line">
+        </div>
+        <p id="prefs-line" class="muted small"></p>
+        <button class="primary" id="go" type="submit">Build brief</button>
+      </form>
+
+      <section class="panel log-panel" aria-live="polite">
+        <div class="label">Run log</div>
+        <ol id="log" class="log"><li class="muted">No run yet.</li></ol>
+      </section>
+    </aside>
+
+    <main id="main">
+      <section id="empty" class="empty">
+        <p class="kicker">Evidence-backed briefs from live job postings</p>
+        <h1>How hard will this role be to hire?</h1>
+        <p class="lede">Give a role and a location. The agent asks if anything is unclear, plans a search, pulls live postings
+          from Adzuna, and returns pay, skills, demand and a hiring outlook. Every number links back to the postings behind it.</p>
+        <div class="examples">
+          <span class="muted small">Try</span>
+          <button class="chip" type="button">Data Analyst, Bangalore</button>
+          <button class="chip" type="button">Engineer, Texas</button>
+          <button class="chip" type="button">Registered Nurse, Houston</button>
+          <button class="chip" type="button">Python Developer, London</button>
+        </div>
+      </section>
+      <section id="pause" hidden></section>
+      <article id="brief" hidden></article>
+    </main>
+  </div>
+
+  <dialog id="graph-dlg">
+    <div class="dlg-head"><strong>Agent graph</strong><button class="link" id="close-graph" type="button">Close</button></div>
+    <p class="muted small">Two routing decisions live in the graph: clarify or skip after intake, and broaden or analyse after collecting.
+      Both pauses use <code>interrupt()</code> and resume with <code>Command(resume=…)</code> on the same thread.</p>
+    <pre id="graph-src" class="mono small"></pre>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
