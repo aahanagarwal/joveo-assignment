@@ -41,6 +41,12 @@ page reload restores either the pending pause or the finished brief.
   "Data Engineer" for "Data Analyst".
 - **Broadening can be too wide.** Retry 2 moves to the plan's broader location (a city's state, or the whole country),
   which can blend markets. The brief always says when this happened.
+- **Found in live testing and fixed:** the model asked a question about "Data Analyst, Bangalore", which is already
+  clear, so a rule now skips optional questions when the role is qualified and the location is a city. Tool-call JSON from
+  `gpt-oss-20b` broke on large batches, so batch analysis uses strict JSON-schema decoding. Fetching by date order made
+  "% posted this week" meaningless, so results now come in relevance order.
+- **Rate limits degrade quality quietly.** When Groq's per-minute budget runs out, a batch can fall back to keyword
+  skill matching. The run log and run notes record this, but the brief still looks complete.
 - **The LLM can misjudge ambiguity.** The fixed rules catch the obvious cases; subtle ones ("Associate, NYC") rely on the
   model.
 
